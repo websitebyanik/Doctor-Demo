@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Demo Name - Medical Consultant | Chittagong, Bangladesh</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-bg: #ecf0f1;
+            --text-dark: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .hero-img {
+            max-width: 350px;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .about-section {
+            background: var(--light-bg);
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .info-card h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .service-card h5 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .schedule-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table table {
+            margin-bottom: 0;
+        }
+
+        .schedule-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .available {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .unavailable {
+            color: #e74c3c;
+        }
+
+        .form-section {
+            background: var(--light-bg);
+        }
+
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 15px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #c0392b 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 40px;
+            border-radius: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+            color: white;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .testimonial-card .stars {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .contact-section {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-right: 20px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .contact-item div h5 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .contact-item div p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .success-message {
+            display: none;
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            display: none;
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .badge-available {
+            background: #27ae60;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .rating {
+            display: flex;
+            gap: 5px;
+        }
+
+        .rating i {
+            color: #f39c12;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-img {
+                max-width: 250px;
+                margin-top: 30px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .booking-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#home">
+                    <i class="fas fa-heartbeat"></i> Dr. Demo Name
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#booking">Book Now</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 hero-content">
+                    <h1>Welcome to Our Clinic</h1>
+                    <p>Experienced Medical Professional Providing Quality Healthcare</p>
+                    <p style="margin-top: 20px;">
+                        <a href="#booking" class="btn btn-light" style="font-weight: 600;">Book Appointment</a>
+                    </p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="Picture/S-1.jpg" alt="Dr. Demo" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Dr. Demo Name</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&fit=crop" alt="Dr. Demo in clinic" style="width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                </div>
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary-color); font-weight: 700; margin-bottom: 20px;">Professional Background</h3>
+                    <p><strong>Dr. Demo Name, MD</strong> is a highly experienced medical consultant with over 15 years of practice in general medicine and family healthcare. He completed his medical degree from Chittagong Medical College and has specialized training from renowned medical institutions.</p>
+                    <p style="margin-top: 15px;">Dr. Ahmed is dedicated to providing compassionate, comprehensive healthcare to patients of all ages. His expertise includes diagnosis and treatment of acute and chronic diseases, preventive healthcare, and patient education.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <i class="fas fa-graduation-cap"></i>
+                                <h4>Education</h4>
+                                <p>MD, Chittagong Medical College</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <i class="fas fa-star"></i>
+                                <h4>Experience</h4>
+                                <p>15+ Years Professional Practice</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <i class="fas fa-stethoscope"></i>
+                        <h5>General Consultation</h5>
+                        <p>Comprehensive medical examination and diagnosis for various health conditions including fever, cough, and routine check-ups.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h5>Chronic Disease Management</h5>
+                        <p>Long-term care and management of diabetes, hypertension, asthma, and other chronic conditions with regular monitoring.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <i class="fas fa-syringe"></i>
+                        <h5>Vaccinations & Immunization</h5>
+                        <p>Complete vaccination services for children and adults including routine and special immunizations.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <i class="fas fa-baby"></i>
+                        <h5>Pediatric Care</h5>
+                        <p>Specialized healthcare services for infants and children including growth monitoring and developmental assessments.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <i class="fas fa-hospital-user"></i>
+                        <h5>Preventive Healthcare</h5>
+                        <p>Health screening, counseling, and preventive measures to maintain optimal health and prevent diseases.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <i class="fas fa-pills"></i>
+                        <h5>Prescription & Medication</h5>
+                        <p>Expert prescription guidance and medication management with follow-up counseling on proper drug usage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section about-section" id="schedule">
+        <div class="container">
+            <h2 class="section-title">Clinic Schedule</h2>
+            <div class="schedule-table">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Status</th>
+                            <th>Morning (09:00 - 12:00)</th>
+                            <th>Afternoon (15:00 - 18:00)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Monday</strong></td>
+                            <td><span class="badge-available">Open</span></td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tuesday</strong></td>
+                            <td><span class="badge-available">Open</span></td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wednesday</strong></td>
+                            <td><span class="badge-available">Open</span></td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thursday</strong></td>
+                            <td><span class="badge-available">Open</span></td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                            <td class="unavailable"><i class="fas fa-times"></i> Closed</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Friday</strong></td>
+                            <td><span class="badge-available">Open</span></td>
+                            <td class="unavailable"><i class="fas fa-times"></i> Closed</td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saturday</strong></td>
+                            <td><span class="badge-available">Open</span></td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                            <td class="available"><i class="fas fa-check"></i> Available</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sunday</strong></td>
+                            <td style="color: #e74c3c; font-weight: 600;">Closed</td>
+                            <td class="unavailable"><i class="fas fa-times"></i> Closed</td>
+                            <td class="unavailable"><i class="fas fa-times"></i> Closed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section class="section form-section" id="booking">
+        <div class="container">
+            <h2 class="section-title">Book an Appointment</h2>
+            <div class="booking-form">
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> Appointment booked successfully! We will contact you soon.
+                </div>
+                <div class="error-message" id="errorMessage">
+                    <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+                </div>
+                <form id="appointmentForm">
+                    <div class="mb-3">
+                        <label class="form-label" for="fullName">Full Name *</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email Address *</label>
+                        <input type="email" class="form-control" id="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="phone">Phone Number *</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="+880 1xxx xxx xxx" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="appointmentDate">Preferred Date *</label>
+                        <input type="date" class="form-control" id="appointmentDate" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="appointmentTime">Preferred Time *</label>
+                        <select class="form-select" id="appointmentTime" required>
+                            <option value="">Select Time Slot</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="09:30">09:30 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="10:30">10:30 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="15:30">03:30 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="16:30">04:30 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="17:30">05:30 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="symptoms">Symptoms/Chief Complaint *</label>
+                        <textarea class="form-control" id="symptoms" rows="3" placeholder="Describe your symptoms or reason for visit" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="message">Additional Notes (Optional)</label>
+                        <textarea class="form-control" id="message" rows="2" placeholder="Any additional information you'd like to share"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-custom w-100">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Patient Testimonials</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Dr. Ahmed is very professional and caring. He took time to understand my health issues and provided excellent treatment. Highly recommended!"</p>
+                        <div class="author">- Fatima Khan</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"I've been visiting Dr. Ahmed for 3 years now. His diagnosis is always accurate and he provides practical health advice. Very satisfied!"</p>
+                        <div class="author">- Mohammad Hassan</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The clinic is clean and well-organized. Staff is friendly and Dr. Ahmed is very punctual. Great healthcare experience overall!"</p>
+                        <div class="author">- Asha Biswas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contact Information</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h5>Clinic Address</h5>
+                            <p>House #42, Road #5, Agrabad, Chittagong 4100, Bangladesh</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h5>Phone Number</h5>
+                            <p>+880 31-2829845 (Clinic)<br>+880 1521-401-995 (Mobile)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h5>Email Address</h5>
+                            <p>dr.Demo.ahmed@clinic.com<br>appointment@clinic.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h5>Working Hours</h5>
+                            <p>Mon-Sat: 09:00 AM - 06:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Dr. Demo Name's Clinic. All rights reserved. | Privacy Policy | Terms of Service</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Providing Quality Healthcare in Chittagong Since 2009</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Set minimum date to today
+        document.getElementById('appointmentDate').min = new Date().toISOString().split('T')[0];
+
+        // Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const appointmentDate = document.getElementById('appointmentDate').value;
+            const appointmentTime = document.getElementById('appointmentTime').value;
+            const symptoms = document.getElementById('symptoms').value.trim();
+
+            // Reset messages
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            // Validation
+            if (!fullName) {
+                showError('Please enter your full name');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            if (!phone) {
+                showError('Please enter your phone number');
+                return;
+            }
+
+            if (!appointmentDate) {
+                showError('Please select a date for your appointment');
+                return;
+            }
+
+            if (!appointmentTime) {
+                showError('Please select a time for your appointment');
+                return;
+            }
+
+            if (!symptoms) {
+                showError('Please describe your symptoms or reason for visit');
+                return;
+            }
+
+            // Check if date is in the past
+            const selectedDate = new Date(appointmentDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedDate < today) {
+                showError('Please select a future date');
+                return;
+            }
+
+            // If all validations pass, show success
+            showSuccess();
+            
+            // Reset form
+            this.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(message) {
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('errorMessage').style.display = 'block';
+            document.getElementById('errorMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function showSuccess() {
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close navbar if open
+                    const navbar = document.querySelector('.navbar-collapse');
+                    if (navbar.classList.contains('show')) {
+                        document.querySelector('.navbar-toggler').click();
+                    }
+                }
+            });
+        });
+
+        // Add animation on scroll
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.info-card, .service-card, .testimonial-card');
+            elements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementBottom = el.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight - 100 && elementBottom > 0) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                } else {
+                    el.style.opacity = '0.7';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
